@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roxhassuu — Home</title>
+  <meta name="description" content="Roxhassuu — creative/real estate / personal site (example)" />
+  <!-- Simple modern style -->
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6ee7b7;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#071023 0%, #071827 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    header{
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      position:sticky;
+      top:0;
+      z-index:60;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:20px;
+      display:flex;
+      align-items:center;
+      gap:20px;
+      justify-content:space-between;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg, var(--accent), #4dd0e1);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;
+      box-shadow:0 6px 18px rgba(0,0,0,0.5);
+      font-family: ui-rounded, system-ui, -apple-system;
+    }
+    nav{display:flex; gap:14px; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:600; font-size:14px}
+    nav a:hover{color:var(--accent); background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#34d399); color:#042; padding:8px 12px; border-radius:10px; font-weight:700; text-decoration:none}
+    .hero{
+      max-width:var(--maxw);
+      margin:48px auto 30px;
+      padding:32px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:28px; border-radius:14px; box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    h1{ margin:0 0 12px 0; font-size:32px; line-height:1.05}
+    p.lead{ color:var(--muted); margin:0 0 18px;}
+    .features{display:flex; gap:12px; margin-top:12px; flex-wrap:wrap}
+    .feature{background:var(--glass); padding:10px 12px; border-radius:10px; font-weight:600; color:var(--muted)}
+    .hero-image{
+      border-radius:12px;
+      background:
+        radial-gradient(1000px 400px at 10% 10%, rgba(110,231,183,0.06), transparent 10%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      height:320px; display:flex; align-items:center; justify-content:center; flex-direction:column;
+      border:1px solid rgba(255,255,255,0.03); padding:18px;
+    }
+    .house-illustration{
+      width:100%; height:220px; border-radius:10px; background: linear-gradient(180deg,#e6eef6 0%, #bfead9 100%); display:flex; align-items:center; justify-content:center; color:#012; font-weight:800;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7) inset;
+    }
+    main{padding: 0 20px 80px}
+    .grid{
+      max-width:var(--maxw); margin:18px auto; display:grid; grid-template-columns: repeat(3, 1fr); gap:18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+    }
+    footer{padding:28px 20px; color:var(--muted)}
+    .contact-form{display:flex; flex-direction:column; gap:10px}
+    input, textarea{background:transparent; border:1px solid rgba(255,255,255,0.06); padding:10px; border-radius:8px; color:inherit}
+    button{background:var(--accent); border:none; padding:10px 14px;border-radius:10px; font-weight:700; cursor:pointer}
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:16px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .container{padding:12px}
+      .logo{width:40px;height:40px}
+      .cta{display:none}
+    }
+    /* mobile nav button */
+    .menu-btn{display:none; background:none;border:0;color:var(--muted); font-weight:700}
+    @media (max-width:980px){ .menu-btn{display:block} }
+    .mobile-nav{display:none; position:fixed; right:14px; top:74px; background:var(--card); border-radius:12px; padding:12px; min-width:180px; box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .mobile-nav a{display:block; padding:8px 10px; color:var(--muted)}
+    .mobile-nav a:hover{color:var(--accent)}
+    .show{display:block}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <div style="font-weight:800">Roxhassuu</div>
+          <div style="font-size:12px;color:var(--muted)">Creative · Real Estate · Showcase</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get in touch</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn">Menu ▾</button>
+    </div>
+    <!-- mobile nav panel -->
+    <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" style="margin-top:6px" class="cta">Get in touch</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-card">
+      <h1>Welcome to Roxhassuu</h1>
+      <p class="lead">Beautiful designs, modern layouts, and hand-crafted showcases — built to present homes, projects, or creative work with elegance.</p>
+
+      <div class="features">
+        <div class="feature">Responsive layout</div>
+        <div class="feature">Modern UI</div>
+        <div class="feature">Easy to customize</div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px;">
+        <a class="cta" href="#projects">Explore projects</a>
+        <a href="#features" style="padding:10px 12px; background:transparent; border-radius:10px; color:var(--muted); text-decoration:none; border:1px solid rgba(255,255,255,0.03)">Learn more</a>
+      </div>
+    </div>
+
+    <div class="hero-image" aria-hidden="false">
+      <div class="house-illustration">ROXHASSUU HOUSE (placeholder image)</div>
+      <div style="margin-top:12px; color:var(--muted); font-size:13px">Your project's visual goes here — replace the placeholder with an image or SVG</div>
+    </div>
+  </section>
+
+  <main>
+    <section id="features" style="max-width:var(--maxw); margin: 0 auto 20px; padding:0 20px;">
+      <h2 style="margin:0 0 12px">What we offer</h2>
+      <p style="margin:0 0 18px; color:var(--muted)">A short selection of services or features you might show on the Roxhassuu site.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>High quality visuals</h3>
+          <p style="color:var(--muted)">Showcase properties or products with crisp photos and detailed descriptions.</p>
+        </div>
+        <div class="card">
+          <h3>Easy editing</h3>
+          <p style="color:var(--muted)">Templates and components that you can quickly change in VS Code.</p>
+        </div>
+        <div class="card">
+          <h3>Delivery & support</h3>
+          <p style="color:var(--muted)">Information about shipping, delivery, or on-site visits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" style="max-width:var(--maxw); margin: 18px auto; padding:0 20px;">
+      <h2 style="margin:0 0 12px">Projects</h2>
+      <div style="display:grid; gap:14px;">
+        <div class="card">
+          <strong>Roxhassuu Villa — Houston</strong>
+          <p style="color:var(--muted); margin:6px 0 0">Natural materials, pet-friendly landscaping, and doorstep delivery options.</p>
+        </div>
+        <div class="card">
+          <strong>Modern Home Concept</strong>
+          <p style="color:var(--muted); margin:6px 0 0">A modern house concept with open living area and rooftop garden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="max-width:var(--maxw); margin: 24px auto; padding:0 20px;">
+      <h2 style="margin:0 0 12px">Contact</h2>
+      <p style="color:var(--muted); margin:0 0 12px">Reach out for collaborations, questions, or custom work.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 360px; gap:18px;">
+        <div class="card">
+          <form class="contact-form" onsubmit="handleForm(event)">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Email address" required>
+            <input type="text" id="subject" placeholder="Subject">
+            <textarea id="message" placeholder="Message" rows="5" required></textarea>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button type="submit">Send message</button>
+              <div id="formStatus" style="color:var(--muted); font-size:13px"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4>Quick info</h4>
+          <p style="color:var(--muted); margin:6px 0 10px">Email: <strong>hello@roxhassuu.example</strong></p>
+          <p style="color:var(--muted); margin:0">Phone: <strong>+1 (555) 123-4567</strong></p>
+          <div style="height:18px"></div>
+          <small style="color:var(--muted)">Replace contact details with your real info.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width:var(--maxw); margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:12px 20px;">
+      <div style="color:var(--muted)">© <span id="year"></span> Roxhassuu — All rights reserved</div>
+      <div style="color:var(--muted)">Made with ♥</div>
+    </div>
+  </footer>
+
+  <script>
+    // simple mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => {
+      const isShown = mobileNav.classList.toggle('show');
+      mobileNav.setAttribute('aria-hidden', !isShown);
+    });
+
+    // basic fake form handler (no back-end)
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const status = document.getElementById('formStatus');
+      // In a real site: send to your backend or use a service (Formspree, Netlify forms, etc.)
+      status.textContent = "Sending..."
+      setTimeout(()=> {
+        status.textContent = "Thanks, " + (name||'there') + "! Message received (demo).";
+        e.target.reset();
+      }, 900);
+    }
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
